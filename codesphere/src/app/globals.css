@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+[data-theme="dark"] {
+  --bg: 8 12 28;
+  --surface: 15 21 45;
+  --raised: 23 31 64;
+  --line: 52 64 120;
+  --ink: 232 236 255;
+  --muted: 143 155 199;
+  --violet: 139 92 246;
+  --azure: 59 130 246;
+  --ok: 52 211 153;
+  --warn: 251 191 36;
+  --bad: 248 113 113;
+  color-scheme: dark;
+}
+[data-theme="light"] {
+  --bg: 246 247 253;
+  --surface: 255 255 255;
+  --raised: 238 240 252;
+  --line: 202 208 238;
+  --ink: 20 26 54;
+  --muted: 88 98 140;
+  --violet: 109 61 230;
+  --azure: 37 99 235;
+  --ok: 5 150 105;
+  --warn: 180 120 0;
+  --bad: 220 38 38;
+  color-scheme: light;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  @apply bg-bg text-ink font-sans antialiased;
+  background-image:
+    radial-gradient(60rem 30rem at 15% -10%, rgb(var(--violet) / 0.16), transparent 60%),
+    radial-gradient(50rem 28rem at 95% 0%, rgb(var(--azure) / 0.12), transparent 60%);
+  background-attachment: fixed;
+}
+
+@layer components {
+  .card { @apply rounded-xl border border-line/40 bg-surface/80 backdrop-blur-sm; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet disabled:opacity-50 disabled:pointer-events-none; }
+  .btn-primary { @apply btn bg-gradient-to-r from-violet to-azure text-white hover:brightness-110; }
+  .btn-ghost { @apply btn border border-line/50 text-ink hover:bg-raised; }
+  .input { @apply w-full rounded-lg border border-line/50 bg-bg/60 px-3 py-2 text-sm text-ink placeholder:text-muted focus:border-violet focus:outline-none focus:ring-2 focus:ring-violet/40; }
+  .label { @apply mb-1 block text-sm font-medium; }
+  .prose-lesson p { @apply my-3 leading-7 text-ink/90; }
+  .prose-lesson h3 { @apply mt-8 mb-2 text-lg font-semibold; }
+  .prose-lesson ul { @apply my-3 list-disc space-y-1 pl-6 text-ink/90; }
+  .prose-lesson code.inline { @apply rounded bg-raised px-1.5 py-0.5 font-mono text-[0.85em] text-violet; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
